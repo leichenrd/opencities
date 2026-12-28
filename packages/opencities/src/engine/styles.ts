@@ -55,6 +55,8 @@ export const STYLES: Record<string, Look> = {
   "tel-aviv": { walls: ["#f0ece2", "#e6ddcb", "#efe9db", "#ddd2ba", "#e9e2d2", "#d8cdb4"], roofs: ["#c9c4b8", "#b3aea2", "#d6d1c4"], ground: "#b0a58f", road: "#62605c", green: "#5d7a44", tiles: ["#a8674a", "#b0755a", "#94604a", "#a98068"], glass: 0.3 },
   // Pale and yellow plaster, painted wood, gray concrete and some red brick, under gray, brown and black metal roofs. The roof colors were measured in the city's own photo.
   turku: { walls: ["#d8d0bf", "#c9b98d", "#bdb8ae", "#e4e0d6", "#97604e", "#b9a994"], roofs: ["#878683", "#95938f", "#a9a29a", "#787873"], ground: "#a09e95", road: "#646569", green: "#627a48", tiles: ["#888979", "#686d5d", "#555d51", "#7d5a4c", "#9c9889"], wild: "#5d6e4c", glass: 0.4 },
+  // Pale yellow and cream plaster, red-brown harbor brick and light concrete, under slate, gray metal and clay tile roofs.
+  gothenburg: { walls: ["#e2dac8", "#d4c295", "#c9c3b8", "#9c5e4b", "#ebe6da", "#b49e84"], roofs: ["#7d7e80", "#686c6f", "#9e9c96"], ground: "#9e9b93", road: "#626468", green: "#5b7745", tiles: ["#965642", "#6b6e70", "#585f62", "#7a5346", "#596a60"], wild: "#566d48", glass: 0.4 },
   desert: { walls: ["#cdb496", "#b99a7b", "#dccbb3", "#a98a70", "#c4ab8e", "#e3d8c7"], roofs: ["#d9d4ca", "#c0b7a9", "#a97c5c"], ground: "#b3a288", road: "#6d6a68", green: "#73824f", tiles: ["#a8674a", "#b4785a", "#94614c", "#b08a6c", "#bfa184"] },
   // Warm Mesopotamian buff brick, sandstone and pale plaster with flat sand roofs and date-palm green parks.
   baghdad: { walls: ["#d4c09e", "#c4ab85", "#dfd3be", "#b89b78", "#cbb694", "#e5ddd0"], roofs: ["#c8bfae", "#b3aa9a", "#d6cfc2"], ground: "#b5a68c", road: "#6b6865", green: "#5c7544", glass: 0.2 },
