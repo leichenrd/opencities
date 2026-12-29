@@ -1,0 +1,158 @@
+{
+  "id": "se/stockholm",
+  "name": "Stockholm",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "斯德哥尔摩",
+      "region": null
+    },
+    "es": {
+      "name": "Estocolmo",
+      "region": null
+    },
+    "fr": {
+      "name": "Stockholm",
+      "region": null
+    },
+    "ja": {
+      "name": "ストックホルム",
+      "region": null
+    },
+    "de": {
+      "name": "Stockholm",
+      "region": null
+    },
+    "pt": {
+      "name": "Estocolmo",
+      "region": null
+    },
+    "it": {
+      "name": "Stoccolma",
+      "region": null
+    },
+    "ko": {
+      "name": "스톡홀름",
+      "region": null
+    },
+    "hi": {
+      "name": "स्टॉकहोम",
+      "region": null
+    },
+    "pl": {
+      "name": "Sztokholm",
+      "region": null
+    },
+    "ru": {
+      "name": "Стокгольм",
+      "region": null
+    },
+    "he": {
+      "name": "סטוקהולם",
+      "region": null
+    },
+    "fi": {
+      "name": "Tukholma",
+      "region": null
+    },
+    "ar": {
+      "name": "ستوكهولم",
+      "region": null
+    },
+    "id": {
+      "name": "Stockholm",
+      "region": null
+    },
+    "tr": {
+      "name": "Stokholm",
+      "region": null
+    },
+    "vi": {
+      "name": "Stockholm",
+      "region": null
+    },
+    "ne": {
+      "name": "स्टकहोम",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    59.32,
+    18.082
+  ],
+  "reach": 4500,
+  "population": 984748,
+  "populationSource": "https://www.openstreetmap.org/node/25929985",
+  "qualifies": "Stockholm has about 984,748 people.",
+  "osm": "node/25929985",
+  "wikidata": "Q1754",
+  "style": "stockholm",
+  "maintainers": [
+    "leichenrd"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "counts": {
+    "mapped": 22605,
+    "drawn": 22605,
+    "recorded": 1596,
+    "floors": 11974,
+    "guessed": 9035,
+    "sections": 9619,
+    "bridges": 1058,
+    "trees": 54545,
+    "mappedTrees": 4843
+  },
+  "relief": 52,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Lantmäteriet, Ortofoto O2 (2025)",
+      "license": "CC-BY-4.0",
+      "url": "https://api.lantmateriet.se/stac-bild/v1",
+      "used": "Aerial photos"
+    }
+  ],
+  "view": {
+    "at": [
+      59.3274,
+      18.0552
+    ],
+    "facing": 300,
+    "distance": 820,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      59.3256,
+      18.0618
+    ],
+    "facing": 295,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"r29368","name":"Stockholm City Hall","wikidata":"Q648483","names":{"zh":"斯德哥爾摩市政廳","es":"Ayuntamiento de Estocolmo","fr":"Hôtel de ville de Stockholm","ja":"ストックホルム市庁舎","de":"Rathaus Stockholm","pt":"Conselho Municipal de Estocolmo","it":"Municipio di Stoccolma","ko":"스톡홀름 시청","pl":"Stadshuset","ru":"Стокгольмская ратуша","he":"בניין עיריית סטוקהולם","fi":"Tukholman kaupungintalo","id":"Balai Kota Stockholm","vi":"Tòa thị chính Stockholm"}},
+    {"id":"w37079169","name":"Katarina kyrka","wikidata":"Q1736102","names":{"zh":"卡塔琳娜教堂","fr":"Église Catherine de Stockholm","ja":"カタリナ教会","de":"Katharinenkirche Stockholm","pt":"Igreja de Catarina","it":"Chiesa di Caterina","hi":"कैटरीना चर्च स्टॉकहोम","pl":"Kościół Katarzyny w Sztokholmie","ru":"Церковь Катарины","fi":"Katariinan kirkko"}},
+    {"id":"r34394","name":"Royal Palace","wikidata":"Q750444","names":{"zh":"斯德哥尔摩王宫","es":"Palacio Real de Estocolmo","fr":"Palais royal de Stockholm","ja":"ストックホルム宮殿","de":"Stockholmer Schloss","pt":"Palácio Real de Estocolmo","it":"Palazzo Reale di Stoccolma","pl":"Zamek Królewski w Sztokholmie","ru":"Королевский дворец в Стокгольме","he":"ארמון סטוקהולם","fi":"Tukholman kuninkaanlinna","ar":"قصر ستوكهولم","id":"Istana Stockholm","tr":"Stokholm Sarayı","vi":"Cung điện Stockholm"}},
+    {"id":"w27288534","name":"Vasa Museum","wikidata":"Q901371","names":{"zh":"瓦萨沉船博物馆","es":"Museo Vasa","fr":"Musée Vasa","de":"Vasa-Museum","pt":"Museu do Vasa","it":"Museo Vasa","ko":"바사 박물관","pl":"Muzeum Vasa","ru":"Музей ”Васа”","he":"מוזיאון ואסה","fi":"Vasan museo","ar":"متحف فاسا","id":"Museum Vasa","tr":"Vasa Müzesi"}},
+    {"id":"r34395","name":"Riksdagshuset","wikidata":"Q1101073","names":{"zh":"国会大厦","es":"Riksdagshuset","fr":"Riksdagshuset","ja":"国会議事堂","de":"Riksdagshuset","pt":"Riksdagshuset","it":"Palazzo del Parlamento svedese","pl":"Riksdagshuset","ru":"Здание риксдага","he":"בניין הפרלמנט השוודי","fi":"Ruotsin valtiopäivätalo","ar":"مبنى البرلمان السويدي","tr":"Parlamento Binası"}}
+  ]
+}
