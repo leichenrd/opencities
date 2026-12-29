@@ -8,6 +8,7 @@ import { pick, type Solid } from "../pick.ts";
 import { type Body, stopsOf } from "../traffic.ts";
 import { loadAvatar } from "./avatar.ts";
 import { aboveHead, bubbleOf, fits, labelOf } from "./bubble.ts";
+import { type CompanionMood, companionOf } from "./companion.ts";
 import { lampOf } from "./lamp.ts";
 import { type Other, othersOf } from "./others.ts";
 import { isGear, isRide, type PaintName, type RideName, type Way } from "./kit.ts";
@@ -68,7 +69,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
   /** Someone with a headset, who sees through the person's own eyes. */
   let roam: Roam | null = null;
   /** The light on everybody, what this person says, and the other people here, once there are any. */
-  const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3();
+  const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3(), companion = companionOf(city.scene);
   let others: ReturnType<typeof othersOf> | null = null;
   const drive = driveOf(world), say = () => tell({ driving, hovering: pack, high, diving });
   const closed = () => gone || cancelled();
@@ -334,6 +335,10 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     part(id?: string) { if (id === undefined) others?.clear(); else others?.remove(id); },
     /** A name over this person. */
     name: label.name,
+    /** Updates the floating glowing travel guide companion mood. */
+    guideState(mood: CompanionMood) { companion.setMood(mood); },
+    /** Shows or hides the floating glowing travel guide companion. */
+    guideVisible(on: boolean) { companion.setVisible(on); },
     /** An emoji over someone's head, or over this person's own. */
     say(emoji: string, id?: string) { if (id === undefined) bubble.say(emoji); else others?.say(id, emoji); },
     /** The shop whose sign is at a spot on the screen, from -1 to 1 each way. */
@@ -466,6 +471,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
       lamp.step(coupe);
       if (roam) {
         avatar.group.visible = false;
+        companion.step(dt, at, yaw, driving, true);
         others?.step(dt, at, camera, 1);
         bubble.sprite.visible = label.sprite.visible = false;
         return aim.set(at.x, at.y + 1.5, at.z);
@@ -513,9 +519,10 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
       head.set(at.x, at.y + aboveHead(now), at.z);
       head.y += label.step(head, eye, away > 1.5, fits(camera));
       bubble.step(dt, head, eye);
+      companion.step(dt, at, yaw, driving, away <= 1.5);
       return aim;
     },
-    leave() { if (gone) return; finish(false); gone = true; moving++; asked++; city.obey(null); others?.dispose(); bubble.dispose(); label.dispose(); lamp.dispose(); avatar.dispose(); car?.dispose(); streets.dispose(); posts.dispose(); shops?.dispose(); },
+    leave() { if (gone) return; finish(false); gone = true; moving++; asked++; city.obey(null); others?.dispose(); bubble.dispose(); label.dispose(); companion.dispose(); lamp.dispose(); avatar.dispose(); car?.dispose(); streets.dispose(); posts.dispose(); shops?.dispose(); },
   };
 }
 
