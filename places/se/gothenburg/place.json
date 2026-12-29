@@ -1,0 +1,148 @@
+{
+  "id": "se/gothenburg",
+  "name": "Gothenburg",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "哥德堡",
+      "region": null
+    },
+    "es": {
+      "name": "Gotemburgo",
+      "region": null
+    },
+    "fr": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ja": {
+      "name": "イェーテボリ",
+      "region": null
+    },
+    "de": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "pt": {
+      "name": "Gotemburgo",
+      "region": null
+    },
+    "it": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ko": {
+      "name": "예테보리",
+      "region": null
+    },
+    "hi": {
+      "name": "गोथनबर्ग",
+      "region": null
+    },
+    "pl": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ru": {
+      "name": "Гётеборг",
+      "region": null
+    },
+    "he": {
+      "name": "גטבורג",
+      "region": null
+    },
+    "fi": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ar": {
+      "name": "غوتنبرغ",
+      "region": null
+    },
+    "id": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "tr": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "vi": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ne": {
+      "name": "Göteborg",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    57.704,
+    11.962
+  ],
+  "reach": 4000,
+  "population": 607882,
+  "populationSource": "https://www.openstreetmap.org/node/25930131",
+  "qualifies": "Gothenburg has about 607,882 people.",
+  "osm": "node/25930131",
+  "wikidata": "Q25287",
+  "style": "gothenburg",
+  "maintainers": [
+    "leichenrd"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 26802,
+    "drawn": 26000,
+    "recorded": 631,
+    "floors": 4098,
+    "guessed": 21271,
+    "sections": 8229,
+    "bridges": 1448,
+    "trees": 89422,
+    "mappedTrees": 98634
+  },
+  "relief": 93,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      57.70985,
+      11.93935
+    ],
+    "facing": 295,
+    "distance": 1450,
+    "rise": 0.21
+  },
+  "walk": {
+    "at": [
+      57.7068,
+      11.9538
+    ],
+    "facing": 284,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"r17090257","name":"Karlatornet","wikidata":"Q17154027","names":{"zh":"卡爾拉大樓","es":"Karlatornet","fr":"Karlatornet","ja":"Karlatornet","de":"Karlatornet","pt":"Karlatornet","fi":"Karlatornet"}},
+    {"id":"w175648796","name":"Lilla Bommen","wikidata":"Q1164109","names":{"es":"Lilla Bommen","fr":"Skanskaskrapan","de":"Skanskaskrapan","pt":"Lilla Bommen"}},
+    {"id":"w32871212","name":"Skansen Kronan","wikidata":"Q1570303","names":{"fr":"Fortin à la couronne","de":"Redoute Krone","pt":"Skansen Kronan","ru":"Редут Корона","fi":"Skansen Kronan"}},
+    {"id":"w28562919","name":"Masthugg Church","wikidata":"Q1833969","names":{"de":"Masthuggskirche","pt":"Igreja de Masthugget","hi":"मास्टहुगेट चर्च","pl":"Kościół Masthugget","ru":"Церковь Мастуггсчуркан","fi":"Masthuggin kirkko"}},
+    {"id":"r16887890","name":"Gothenburg Museum of Art","wikidata":"Q1992004","names":{"zh":"哥特堡美術館","es":"Museo de Bellas Artes de Gotemburgo","fr":"Musée des Beaux-Arts de Göteborg","ja":"ヨーテボリ美術館","de":"Göteborgs konstmuseum","pt":"Museu de Arte de Gotemburgo","it":"Göteborgs konstmuseum","ko":"예테보리 미술관","pl":"Muzeum Sztuki w Göteborgu","ru":"Гётеборгский художественный музей","he":"מוזיאון האמנות של גטבורג","fi":"Göteborgin taidemuseo"}}
+  ]
+}
