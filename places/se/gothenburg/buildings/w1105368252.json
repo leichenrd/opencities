@@ -1,0 +1,169 @@
+{
+  "id": "w1105368252",
+  "name": "Citygate",
+  "by": "leichenrd",
+  "facts": {
+    "height": {
+      "value": 144,
+      "source": "https://en.wikipedia.org/wiki/Gothenburg_Citygate",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1105368252/full.json",
+    "https://en.wikipedia.org/wiki/Gothenburg_Citygate"
+  ],
+  "notes": "144 m Nordic office tower on exact OSM footprint w1105368252, with pale stone/concrete podium, green-tinted curtain wall tiers, stepped setback crown, and rooftop mechanical screen.",
+  "sections": [
+    {
+      "outline": [
+        [
+          57.706314,
+          11.992199
+        ],
+        [
+          57.706508,
+          11.992639
+        ],
+        [
+          57.706688,
+          11.992603
+        ],
+        [
+          57.706818,
+          11.992576
+        ],
+        [
+          57.70663,
+          11.992141
+        ]
+      ],
+      "base": 0,
+      "top": 18,
+      "wall": "#c8cbc6",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#7c807c"
+    },
+    {
+      "outline": [
+        [
+          57.706325,
+          11.992208
+        ],
+        [
+          57.706511,
+          11.992631
+        ],
+        [
+          57.706684,
+          11.992596
+        ],
+        [
+          57.706809,
+          11.99257
+        ],
+        [
+          57.706628,
+          11.992153
+        ]
+      ],
+      "base": 18,
+      "top": 96,
+      "wall": "#a8c1b8",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#8c938d"
+    },
+    {
+      "outline": [
+        [
+          57.706347,
+          11.992227
+        ],
+        [
+          57.706518,
+          11.992614
+        ],
+        [
+          57.706676,
+          11.992582
+        ],
+        [
+          57.706791,
+          11.992559
+        ],
+        [
+          57.706625,
+          11.992176
+        ]
+      ],
+      "base": 96,
+      "top": 132,
+      "wall": "#9cb6ad",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#7e8580"
+    },
+    {
+      "outline": [
+        [
+          57.706392,
+          11.992264
+        ],
+        [
+          57.706531,
+          11.992581
+        ],
+        [
+          57.706661,
+          11.992555
+        ],
+        [
+          57.706755,
+          11.992536
+        ],
+        [
+          57.706619,
+          11.992222
+        ]
+      ],
+      "base": 132,
+      "top": 141,
+      "wall": "#d4d8d2",
+      "windows": "bands",
+      "roof": "flat",
+      "roofColor": "#6e7470"
+    },
+    {
+      "outline": [
+        [
+          57.706436,
+          11.992301
+        ],
+        [
+          57.706545,
+          11.992548
+        ],
+        [
+          57.706646,
+          11.992528
+        ],
+        [
+          57.706718,
+          11.992512
+        ],
+        [
+          57.706613,
+          11.992269
+        ]
+      ],
+      "base": 141,
+      "top": 144,
+      "wall": "#dfe3de",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#616663"
+    }
+  ]
+}

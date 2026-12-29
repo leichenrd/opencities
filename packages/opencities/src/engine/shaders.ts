@@ -439,6 +439,12 @@ export const terrainFragment = /* glsl */ `
     dry = max(dry, wall);
     #endif
     c = mix(c, mix(mix(real, uWaterColor, 0.6), real, dry), uPhoto * mix(uTown, 0.4 + 0.6 * uTown, max(1.0 - dry, smoothstep(1.02, 1.12, plain.g / max(plain.r, 0.001)))));
+    // Smooth anti-aliased vector road blend over smeared aerial road pixels (keeps subtle grain and lighting).
+    float isRoad = (1.0 - smoothstep(0.01, 0.12, distance(plain.rgb, uRoadColor))) * dry;
+    #ifndef CLIFFS
+    vec3 asphalt = uRoadColor * (0.94 + 0.14 * grain);
+    c = mix(c, mix(c, asphalt, 0.72), isRoad * uPhoto * (1.0 - smoothstep(1400.0, 3200.0, vDist) * 0.45));
+    #endif
     // Snow settles on land.
     c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8 * dry);
     // Slopes that face the sun are brighter, which is what makes a hill look like one.

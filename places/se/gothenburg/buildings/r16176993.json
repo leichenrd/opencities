@@ -1,0 +1,123 @@
+{
+  "id": "r16176993",
+  "name": "Kineum",
+  "by": "leichenrd",
+  "facts": {
+    "height": {
+      "value": 110,
+      "source": "https://en.wikipedia.org/wiki/Kineum",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/relation/16176993/full.json",
+    "https://en.wikipedia.org/wiki/Kineum"
+  ],
+  "notes": "110 m Gårda tower (correcting OSM's 95.8 m) with signature dark-teal glass facade, light silver structural crown framing, and stepped rooftop club terrace.",
+  "sections": [
+    {
+      "outline": [
+        [
+          57.705681,
+          11.993516
+        ],
+        [
+          57.705706,
+          11.994043
+        ],
+        [
+          57.705712,
+          11.99417
+        ],
+        [
+          57.705825,
+          11.994205
+        ]
+      ],
+      "base": 0,
+      "top": 20,
+      "wall": "#2e3d47",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#485258"
+    },
+    {
+      "outline": [
+        [
+          57.705682,
+          11.993525
+        ],
+        [
+          57.705706,
+          11.994042
+        ],
+        [
+          57.705712,
+          11.994166
+        ],
+        [
+          57.705823,
+          11.994201
+        ]
+      ],
+      "base": 20,
+      "top": 96,
+      "wall": "#3c5863",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#506066"
+    },
+    {
+      "outline": [
+        [
+          57.705685,
+          11.993553
+        ],
+        [
+          57.705708,
+          11.994038
+        ],
+        [
+          57.705714,
+          11.994155
+        ],
+        [
+          57.705817,
+          11.994187
+        ]
+      ],
+      "base": 96,
+      "top": 105,
+      "wall": "#cdd4d8",
+      "windows": "bands",
+      "roof": "flat",
+      "roofColor": "#587c8a"
+    },
+    {
+      "outline": [
+        [
+          57.705695,
+          11.993647
+        ],
+        [
+          57.705713,
+          11.994026
+        ],
+        [
+          57.705717,
+          11.994118
+        ],
+        [
+          57.705799,
+          11.994143
+        ]
+      ],
+      "base": 105,
+      "top": 110,
+      "wall": "#2c3d46",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#3c4a52"
+    }
+  ]
+}

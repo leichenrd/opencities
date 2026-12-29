@@ -6,6 +6,7 @@ import { DALLAS, DALLAS_DAY, DALLAS_PHOTO, dallasPhoto } from "./dallas.mjs";
 import { CANYON, CANYON_CURVE, CANYON_DAY, CANYON_PHOTO, canyonPhoto } from "./canyon.mjs";
 import { METERS } from "./geo.mjs";
 import { FUJI, FUJI_PHOTO, fujiPhoto } from "./japan.mjs";
+import { GOTHENBURG_PHOTO } from "./gothenburg.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
 import { PRAGUE_PHOTO } from "./prague.mjs";
@@ -166,6 +167,8 @@ export const PHOTOS = {
   nz: { box: MILFORD, leaves: true, read: milfordPhoto, source: PHOTO },
   // Only Turku's own.
   fi: TURKU_PHOTO,
+  // Only Gothenburg's own (CC0 2025).
+  se: GOTHENBURG_PHOTO,
   // Only Prague's own.
   cz: PRAGUE_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.

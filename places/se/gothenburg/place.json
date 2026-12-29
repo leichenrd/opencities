@@ -92,7 +92,11 @@
   "maintainers": [
     "leichenrd"
   ],
-  "photos": null,
+  "photos": [
+    800,
+    2450,
+    4200
+  ],
   "counts": {
     "mapped": 26802,
     "drawn": 26000,
@@ -119,6 +123,168 @@
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "used": "Ground heights"
+    },
+    {
+      "name": "Göteborgs Stad, Ortofoto 2025 (0.25 m/px)",
+      "license": "CC0-1.0",
+      "url": "https://opengeodata.goteborg.se/services/ortofoto/wms/v1?service=WMS&version=1.3.0&request=GetCapabilities",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Liseberg official attraction specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/atmosfear/",
+      "used": "AtmosFear 3D model reference"
+    },
+    {
+      "name": "Liseberg Balder specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/balder/",
+      "used": "Balder 3D model reference"
+    },
+    {
+      "name": "Lisebergbanan specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/lisebergbanan/",
+      "used": "Lisebergbanan 3D model reference"
+    },
+    {
+      "name": "Liseberg Helix specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/helix/",
+      "used": "Helix 3D model reference"
+    },
+    {
+      "name": "Liseberg Valkyria specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/valkyria/",
+      "used": "Valkyria 3D model reference"
+    },
+    {
+      "name": "Lisebergshjulet specs",
+      "license": "CC0-1.0",
+      "url": "https://www.liseberg.se/en/attractions/lisebergshjulet/",
+      "used": "Lisebergshjulet 3D model reference"
+    },
+    {
+      "name": "Scandinavium (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Scandinavium",
+      "used": "Scandinavium 3D model reference"
+    },
+    {
+      "name": "Universeum Wisdome",
+      "license": "CC0-1.0",
+      "url": "https://www.universeum.se/en/experiences/wisdome/",
+      "used": "Wisdome 3D model reference"
+    },
+    {
+      "name": "OpenStreetMap Liseberg footprints",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/772903719",
+      "used": "Liseberg rides & coaster track geometry"
+    },
+    {
+      "name": "Stora Teatern (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Stora_Teatern",
+      "used": "Stora Teatern 3D model reference"
+    },
+    {
+      "name": "Feskekörka (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Feskek%C3%B6rka",
+      "used": "Feskekörka 3D model reference"
+    },
+    {
+      "name": "Gothenburg Cathedral (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Gothenburg_Cathedral",
+      "used": "Gothenburg Cathedral 3D model reference"
+    },
+    {
+      "name": "Oscar Fredriks kyrka (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Oscar_Fredrik_Church",
+      "used": "Oscar Fredriks kyrka 3D model reference"
+    },
+    {
+      "name": "Hagakyrkan (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Haga_Church",
+      "used": "Hagakyrkan 3D model reference"
+    },
+    {
+      "name": "Göteborgs Stadsteater (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Gothenburg_City_Theatre",
+      "used": "Göteborgs Stadsteater 3D model reference"
+    },
+    {
+      "name": "Göteborgs Konserthus (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Gothenburg_Concert_Hall",
+      "used": "Göteborgs Konserthus 3D model reference"
+    },
+    {
+      "name": "Saluhallen (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Stora_Saluhallen",
+      "used": "Saluhallen 3D model reference"
+    },
+    {
+      "name": "Börsen (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/B%C3%B6rsen,_Gothenburg",
+      "used": "Börsen 3D model reference"
+    },
+    {
+      "name": "Kronhuset (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Kronhuset",
+      "used": "Kronhuset 3D model reference"
+    },
+    {
+      "name": "Sjömanstornet (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Sj%C3%B6manstornet",
+      "used": "Sjömanstornet 3D model reference"
+    },
+    {
+      "name": "Wikimedia Commons: Stora Teatern",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stora_Teatern.jpg",
+      "used": "Stora Teatern photo-matched facade reference"
+    },
+    {
+      "name": "Gothenburg Museum of Art (Wikipedia)",
+      "license": "CC0-1.0",
+      "url": "https://en.wikipedia.org/wiki/Gothenburg_Museum_of_Art",
+      "used": "Gothenburg Museum of Art 3D model reference"
+    },
+    {
+      "name": "Wikimedia Commons: Gothenburg Museum of Art",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:KonstmuseetGbg.jpg",
+      "used": "Gothenburg Museum of Art photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs Konserthus",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_konserthus.jpg",
+      "used": "Göteborgs Konserthus photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs Stadsteater",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_stadsteater.jpg",
+      "used": "Göteborgs Stadsteater photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Poseidon Statue & Fountain",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Poseidonstatyn_i_G%C3%B6teborg_05.JPG",
+      "used": "Poseidon Statue & Fountain photo-matched reference"
     }
   ],
   "view": {
@@ -139,10 +305,74 @@
     "rise": -0.08
   },
   "landmarks": [
-    {"id":"r17090257","name":"Karlatornet","wikidata":"Q17154027","names":{"zh":"卡爾拉大樓","es":"Karlatornet","fr":"Karlatornet","ja":"Karlatornet","de":"Karlatornet","pt":"Karlatornet","fi":"Karlatornet"}},
-    {"id":"w175648796","name":"Lilla Bommen","wikidata":"Q1164109","names":{"es":"Lilla Bommen","fr":"Skanskaskrapan","de":"Skanskaskrapan","pt":"Lilla Bommen"}},
-    {"id":"w32871212","name":"Skansen Kronan","wikidata":"Q1570303","names":{"fr":"Fortin à la couronne","de":"Redoute Krone","pt":"Skansen Kronan","ru":"Редут Корона","fi":"Skansen Kronan"}},
-    {"id":"w28562919","name":"Masthugg Church","wikidata":"Q1833969","names":{"de":"Masthuggskirche","pt":"Igreja de Masthugget","hi":"मास्टहुगेट चर्च","pl":"Kościół Masthugget","ru":"Церковь Мастуггсчуркан","fi":"Masthuggin kirkko"}},
-    {"id":"r16887890","name":"Gothenburg Museum of Art","wikidata":"Q1992004","names":{"zh":"哥特堡美術館","es":"Museo de Bellas Artes de Gotemburgo","fr":"Musée des Beaux-Arts de Göteborg","ja":"ヨーテボリ美術館","de":"Göteborgs konstmuseum","pt":"Museu de Arte de Gotemburgo","it":"Göteborgs konstmuseum","ko":"예테보리 미술관","pl":"Muzeum Sztuki w Göteborgu","ru":"Гётеборгский художественный музей","he":"מוזיאון האמנות של גטבורג","fi":"Göteborgin taidemuseo"}}
+    {
+      "id": "r17090257",
+      "name": "Karlatornet",
+      "wikidata": "Q17154027",
+      "names": {
+        "zh": "卡爾拉大樓",
+        "es": "Karlatornet",
+        "fr": "Karlatornet",
+        "ja": "Karlatornet",
+        "de": "Karlatornet",
+        "pt": "Karlatornet",
+        "fi": "Karlatornet"
+      }
+    },
+    {
+      "id": "w175648796",
+      "name": "Lilla Bommen",
+      "wikidata": "Q1164109",
+      "names": {
+        "es": "Lilla Bommen",
+        "fr": "Skanskaskrapan",
+        "de": "Skanskaskrapan",
+        "pt": "Lilla Bommen"
+      }
+    },
+    {
+      "id": "w32871212",
+      "name": "Skansen Kronan",
+      "wikidata": "Q1570303",
+      "names": {
+        "fr": "Fortin à la couronne",
+        "de": "Redoute Krone",
+        "pt": "Skansen Kronan",
+        "ru": "Редут Корона",
+        "fi": "Skansen Kronan"
+      }
+    },
+    {
+      "id": "w28562919",
+      "name": "Masthugg Church",
+      "wikidata": "Q1833969",
+      "names": {
+        "de": "Masthuggskirche",
+        "pt": "Igreja de Masthugget",
+        "hi": "मास्टहुगेट चर्च",
+        "pl": "Kościół Masthugget",
+        "ru": "Церковь Мастуггсчуркан",
+        "fi": "Masthuggin kirkko"
+      }
+    },
+    {
+      "id": "r16887890",
+      "name": "Gothenburg Museum of Art",
+      "wikidata": "Q1992004",
+      "names": {
+        "zh": "哥特堡美術館",
+        "es": "Museo de Bellas Artes de Gotemburgo",
+        "fr": "Musée des Beaux-Arts de Göteborg",
+        "ja": "ヨーテボリ美術館",
+        "de": "Göteborgs konstmuseum",
+        "pt": "Museu de Arte de Gotemburgo",
+        "it": "Göteborgs konstmuseum",
+        "ko": "예테보리 미술관",
+        "pl": "Muzeum Sztuki w Göteborgu",
+        "ru": "Гётеборгский художественный музей",
+        "he": "מוזיאון האמנות של גטבורג",
+        "fi": "Göteborgin taidemuseo"
+      }
+    }
   ]
 }
