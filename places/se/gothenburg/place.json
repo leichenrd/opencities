@@ -465,16 +465,94 @@
       "license": "CC-BY-SA-4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Kanalhuset,_S4024823.jpg",
       "used": "SVT-huset dark studio wall, windows and lettering reference"
+    },
+    {
+      "name": "Wikimedia Commons: Goteborg Universeum",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Goteborg_Universeum.jpg",
+      "used": "Universeum exterior and sawtooth roof reference"
+    },
+    {
+      "name": "Wikimedia Commons: Gothenburg IMG 3104 universeum liseberg",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gothenburg_IMG_3104_universeum_liseberg.jpg",
+      "used": "Universeum glass facade and white screen box reference"
+    },
+    {
+      "name": "Wikimedia Commons: Universeum seen from Gothia Towers",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Universeum_seen_from_Gothia_Towers.JPG",
+      "used": "Universeum roof layout reference"
+    },
+    {
+      "name": "Wikimedia Commons: Polishuset Göteborg",
+      "license": "CC-BY-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Polishuset_G%C3%B6teborg.jpg",
+      "used": "Polisen Göteborg front facade reference"
+    },
+    {
+      "name": "Wikimedia Commons: Fontellare",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontellare.JPG",
+      "used": "Polisen Göteborg facade and entrance reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs Universitet Humanisten",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_Universitet_Humanisten.jpg",
+      "used": "Humanisten brick facade and ribbon windows reference"
+    },
+    {
+      "name": "Wikimedia Commons: Humanisten-sommar-2022 02",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Humanisten-sommar-2022_02.jpg",
+      "used": "Humanisten glazed entrance reference"
+    },
+    {
+      "name": "Wikimedia Commons: Skånegatan 1",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sk%C3%A5negatan_1.jpg",
+      "used": "SWECO-huset terracotta facade reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborg skaanegatan IMG 7011 Sweco buildings from 2014",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_skaanegatan_IMG_7011_Sweco_buildings_from_2014.JPG",
+      "used": "SWECO-huset front and SWECO sign reference"
+    },
+    {
+      "name": "Wikimedia Commons: Skånegatan 1-3",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sk%C3%A5negatan_1-3.JPG",
+      "used": "SWECO-huset corner and window rhythm reference"
+    },
+    {
+      "name": "Wikimedia Commons: Amerikaskjulet",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Amerikaskjulet.JPG",
+      "used": "Amerikaskjulet quay facade reference"
+    },
+    {
+      "name": "Wikimedia Commons: Amerikaskjulet September 2014 04",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Amerikaskjulet_September_2014_04.jpg",
+      "used": "Amerikaskjulet long facade and roof monitors reference"
+    },
+    {
+      "name": "Wikimedia Commons: Amerikaskjulet, S4021720",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Amerikaskjulet,_S4021720.jpg",
+      "used": "Amerikaskjulet quay and flagpoles reference"
     }
   ],
   "view": {
     "at": [
-      57.70985,
-      11.93935
+      57.701,
+      11.984
     ],
-    "facing": 295,
-    "distance": 1450,
-    "rise": 0.21
+    "facing": 350,
+    "distance": 1800,
+    "rise": 0.28
   },
   "walk": {
     "at": [
