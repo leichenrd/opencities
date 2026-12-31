@@ -23,6 +23,8 @@ import type { SmallMap } from "./explore/map.ts";
 import type { wear } from "./explore/vr.ts";
 import { highestOf } from "./hills.ts";
 import { besides, type Neighbor } from "./beside.ts";
+import { buildCinemaPost } from "./cinema.ts";
+import { createDirector, type DirectorControl, type DroneShot } from "./director.ts";
 
 /** Someone who roams, as others see them: a spot on Earth in degrees, meters above the sea, and which way they face. */
 export type Presence = { lat: number; lon: number; y: number; turn: number; /** Off the ground. */ air: boolean; /** Held up, instead of falling. */ hover: boolean; way: Way; coat: PaintName };
@@ -564,6 +566,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     onEdge(here);
   };
   let width = 1, height = 1, frame = 0, before = 0, visible = true;
+  /** Cinematic post-processing (ACES Filmic + selective bloom + grade + vignette). */
+  let cinemaPost: ReturnType<typeof buildCinemaPost> | null = null;
+  let cinemaOn = true;
+  let director: ReturnType<typeof createDirector> | null = null;
+  try { cinemaPost = buildCinemaPost(renderer, city.scene, camera); } catch { cinemaPost = null; }
   /** Someone wears a headset. It has its own pictures and its own clock, so the page's wait until `worn` ends. */
   let headset: Awaited<ReturnType<typeof wear>> | null = null, worn: XRSession | null = null;
   const resize = () => {
@@ -573,6 +580,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     const ratio = Math.min(devicePixelRatio, 2);
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
+    cinemaPost?.resize(width, height, ratio);
     camera.aspect = width / height;
     camera.fov = person || vehicle?.frame ? (camera.aspect < 0.8 ? 68 : 55) : fovFor(width, height);
     if (person || vehicle?.frame) camera.clearViewOffset(); else camera.setViewOffset(width, height, 0, -height * 0.1, width, height);
@@ -623,6 +631,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (changed) traffic.instanceMatrix.needsUpdate = true;
   };
   const placeTags = () => {
+    if (director) { for (const t of tags) t.node.style.visibility = "hidden"; return; }
     let named = 0;
     // A chosen building shows its name where its pin was.
     const hidden = chosen || lit ? wanted : null;
@@ -694,7 +703,17 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     frame = 0;
     const elapsed = now - before, dt = Math.max(0, Math.min(0.05, elapsed / 1000 || 0)), follow = still ? 1 : Math.min(1, dt * 9);
     before = now;
-    for (const k of ["angle", "rise", "distance", "x", "z"] as const) cam[k] += (goal[k] - cam[k]) * follow;
+    if (director && !person && !vehicle?.frame) {
+      const shotPose = director.step(dt);
+      if (shotPose) {
+        Object.assign(cam, shotPose);
+        Object.assign(goal, shotPose);
+      } else {
+        director = null;
+      }
+    } else {
+      for (const k of ["angle", "rise", "distance", "x", "z"] as const) cam[k] += (goal[k] - cam[k]) * follow;
+    }
     if (framed && goal.distance > framed.distance * 1.4) framed = null;
     aloft += ((framed?.aloft ?? up) - aloft) * follow * 0.3;
     edgeOf();
@@ -733,9 +752,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       next.look(camera, look, riding ? 2200 : 900 + cam.distance * 2);
       next.step(settle, still ? 0 : dt, !!person);
       next.render(city.scene, camera, look, riding ? 60 : cam.distance, city.far.value, city.scale.value);
+    } else if (cinemaOn && cinemaPost) {
+      cinemaPost.render(city.light.uNight.value, Boolean(director), city.light.uTime.value);
     } else renderer.render(city.scene, camera);
     placeTags();
-    if ((!still || person) && visible && !resting && !worn && !frame && !gone()) frame = requestAnimationFrame(draw);
+    if ((!still || person || director) && visible && !resting && !worn && !frame && !gone()) frame = requestAnimationFrame(draw);
   };
   /** Takes the headset off. The page goes on once the session has really ended. */
   const takeOff = () => {
@@ -957,7 +978,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** A finger that stays down after a tilt doesn't drag the map. */
   const lift = (e: PointerEvent) => { fingers.delete(e.pointerId); began = [...fingers.values()]; if (!fingers.size || doing !== "tilt") doing = null; };
   const on = {
-    pointerdown: (e: PointerEvent) => { if (vehicle?.frame) return; if (!fingers.size) walked = 0; else walked = 99; fingers.set(e.pointerId, [e.clientX, e.clientY]); began = [...fingers.values()]; doing = null; view.setPointerCapture(e.pointerId); view.style.cursor = "grabbing"; },
+    pointerdown: (e: PointerEvent) => { if (vehicle?.frame) return; if (director) { director.stop(); director = null; } if (!fingers.size) walked = 0; else walked = 99; fingers.set(e.pointerId, [e.clientX, e.clientY]); began = [...fingers.values()]; doing = null; view.setPointerCapture(e.pointerId); view.style.cursor = "grabbing"; },
     pointermove: (e: PointerEvent) => {
       const was = fingers.get(e.pointerId);
       if (!was) { if (e.pointerType === "mouse") view.style.cursor = nameUnder(e, 2) ? "pointer" : "grab"; return; }
@@ -1054,6 +1075,10 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     edge.geometry.dispose();
     edge.material.dispose();
     close?.dispose();
+    director?.stop();
+    director = null;
+    cinemaPost?.dispose();
+    cinemaPost = null;
     next?.dispose();
     city.dispose();
     disposeRenderer();
@@ -1254,6 +1279,37 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     /** Moves the sun, or brings out the moon and the city's lights. Places open in the afternoon. */
     time(t: Time) { city.setTime(t); next?.setTime(t); wake(); },
     weather(w: "rain" | "snow" | null) { city.setWeather(w); next?.setWeather(w); wake(); },
+    /** Toggles the cinematic film look (ACES tone mapping, bloom, clouds, sun-scatter haze, ripples, birds). */
+    cinema(on: boolean) { cinemaOn = on; city.setCinema(on); wake(); },
+    /** Runs or stops a smooth spline aerial drone tour. */
+    direct(shots: DroneShot[] | null, opts?: { onShot?: (i: number, s: DroneShot) => void; onDone?: () => void }): DirectorControl | null {
+      director?.stop();
+      director = null;
+      if (!shots?.length) { wake(); return null; }
+      const d = createDirector(
+        place.center,
+        shots,
+        (i, s) => {
+          if (s.time) { city.setTime(s.time); next?.setTime(s.time); }
+          opts?.onShot?.(i, s);
+        },
+        () => {
+          if (director === d) director = null;
+          opts?.onDone?.();
+        },
+      );
+      director = d;
+      wake();
+      return {
+        pause: (on) => d.pause(on),
+        jump: (i) => { d.jump(i); wake(); },
+        stop: () => { if (director === d) { d.stop(); director = null; } wake(); },
+        index: () => d.index(),
+        progress: () => d.progress(),
+      };
+    },
+    /** Camera height above local ground, in meters. */
+    altitude: () => Math.max(0, camera.position.y - groundAt(camera.position.x, camera.position.z)),
     /** Draw an externally simulated vehicle. The caller supplies every position and decides when to move. */
     async attachVehicle(url: string, mountRoad: (scene: THREE.Scene, center: [number, number]) => () => void) {
       if (gone() || vehicle || loadingVehicle || person || enteringStreet) throw new Error("A street view is already in use.");

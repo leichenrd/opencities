@@ -8,4 +8,5 @@ export { isGear, isRide, PAINTS, WAYS } from "./explore/kit.ts";
 export type { PaintName, Way } from "./explore/kit.ts";
 export { neighborsOf, regions, type Region, type Shown } from "./regions.ts";
 export { type Time } from "./light.ts";
+export { type DirectorControl, type DroneShot } from "./director.ts";
 export { STYLES } from "./styles.ts";

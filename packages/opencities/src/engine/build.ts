@@ -11,6 +11,7 @@ import { numbersOf, type Rows, type Spot } from "./squares.ts";
 import { type Model, modelGeometry } from "./models.ts";
 import { type Beam3, landmarkGeometry, type Taper } from "./landmarks.ts";
 import { buildFalls, type Fall } from "./falls.ts";
+import { buildBirds } from "./birds.ts";
 import { type Beyond, buildBeyond, buildHills, type Deck, decksOf, footing, type Ground, groundOf, type Hills, liningOf } from "./hills.ts";
 import { buildingFragment, buildingVertex, carFragment, carVertex, FACADE, fallFragment, fallVertex, flatFragment, flatVertex, LIGHT, lightFragment, lightVertex, type Look, shadowFragment, shadowVertex, skyFragment, skyVertex } from "./shaders.ts";
 
@@ -216,8 +217,9 @@ function lights(count: number, scale: THREE.IUniform<number>, level: THREE.IUnif
 /** The ground, the sky, the streets and the traffic. Buildings, landmarks and raised roads come after, a square at a time. `rest` lets the page answer between the longer steps. */
 export async function buildCity(data: SceneData, look: Look, extras: Extras & { stream?: boolean }, rest: () => Promise<void>) {
   const scene = new THREE.Scene();
-  const time = { value: 0 }, scale = { value: 1 }, ballpark = { value: 0.04 };
+  const scale = { value: 1 }, ballpark = { value: 0.04 };
   const light = buildLight();
+  const time = light.uniforms.uTime;
   const storm = { value: 0 }, snow = { value: 0 };
   const tones = { value: ["#ff7a3d", "#ffc93c", "#5aa9ff", "#2fbf71"].map((c) => new THREE.Color(c)) }, helping = { value: 0 };
   let help = 0;
@@ -512,6 +514,17 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   };
   const rain = fall(5000, true), flakes = fall(6000, false);
   let weather: "rain" | "snow" | null = null;
+  const birds = buildBirds(ground, data.reach, {
+    uTime: time,
+    uHorizon: light.uniforms.uHorizon,
+    uBeam: light.uniforms.uBeam,
+    uShade: light.uniforms.uShade,
+    uNight: light.uniforms.uNight,
+    uStorm: storm,
+    uFar,
+    uCinema: light.uniforms.uCinema,
+  });
+  scene.add(birds.mesh);
 
   let rules: Rules | null = null, lanes: Car[][] = [];
   /** Where each car is, for people who bump into it. */
@@ -574,6 +587,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         w.scale.setScalar(size);
       }
       traffic.visible = distance < 3500;
+      birds.follow(distance);
     },
     terrainStatus: () => hills?.status() ?? null,
     /** Draws things at their real size, for someone standing in the street. */
@@ -688,6 +702,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     setTime(t: Time) {
       light.set(t);
     },
+    setCinema(on: boolean) {
+      light.setCinema(on);
+    },
     setWeather(w: "rain" | "snow" | null) {
       weather = w;
     },
@@ -723,10 +740,12 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     update(dt: number) {
       time.value += dt;
       drive(dt);
+      birds.update(dt);
     },
     dispose() {
       if (closed) return;
       closed = true;
+      birds.dispose();
       for (const unload of mounted) unload();
       for (const own of standing) takeDown(own);
       hidden.clear();

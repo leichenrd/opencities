@@ -9,7 +9,7 @@ export type Look = { walls: string[]; roofs: string[]; ground: string; road: str
 
 /** The time of day. See light.ts. */
 const day = /* glsl */ `
-  uniform vec3 uSun; uniform vec3 uDisc; uniform vec3 uBeam; uniform vec3 uShade; uniform vec3 uGround; uniform vec3 uGlare; uniform float uDark; uniform float uNight;
+  uniform vec3 uSun; uniform vec3 uDisc; uniform vec3 uBeam; uniform vec3 uShade; uniform vec3 uGround; uniform vec3 uGlare; uniform float uDark; uniform float uNight; uniform float uTime; uniform float uCinema;
 `;
 
 export const fog = /* glsl */ `
@@ -18,6 +18,17 @@ export const fog = /* glsl */ `
   uniform float uFar;
   uniform float uSnow;
   vec3 haze(vec3 c, float d) { return mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, d)); }
+  vec3 hazeDir(vec3 c, float d, vec3 pos) {
+    float sunDir = max(dot(normalize(pos - cameraPosition), uDisc), 0.0);
+    vec3 scatter = uHorizon + uGlare * (pow(sunDir, 5.0) * 0.42 + pow(sunDir, 2.0) * 0.10) * (1.0 - uNight * 0.85) * uCinema;
+    return mix(c, scatter, smoothstep(uFar * 0.28, uFar * 1.22, d));
+  }
+  float cloudCover(vec2 p, float t) {
+    vec2 q = p * 0.00055 + vec2(t * 0.0045, t * 0.0022);
+    float n = sin(q.x * 2.1 + sin(q.y * 1.7 + 0.5)) * cos(q.y * 1.9 - sin(q.x * 1.3));
+    float n2 = sin(q.x * 4.3 - q.y * 3.1 + 1.2) * 0.5;
+    return smoothstep(0.12, 0.72, (n + n2) * 0.55 + 0.28);
+  }
 `;
 
 /** The real ground from above, sharpest near the center, or wherever the sharper photos were taken. Used only where a city has photos. */
@@ -264,7 +275,9 @@ export const buildingFragment = /* glsl */ `
     if (!roof && tall > 90.0 && pick > 0.5) lit += mix(vec3(1.0, 0.84, 0.62), vec3(0.80, 0.88, 1.0), step(0.8, pick)) * (0.25 + paint) * uNight * 0.55 * smoothstep(tall - 16.0, tall, vWall.y);
     // A landmark whose whole frame is lit after dark, in the same light as its detailed version.
     if (facade > 5.5) lit = mix(lit, mix(paint, vec3(1.0, 0.76, 0.46), 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), uNight);
-    gl_FragColor = vec4(haze(lit, vDist) + lamps * (1.0 - smoothstep(uFar * 0.5, uFar * 1.6, vDist)), uShow);
+    float cShadow = cloudCover(vPos.xz, uTime);
+    lit *= mix(1.0, 1.0 - 0.13 * cShadow, uCinema * (1.0 - uStorm * 0.7) * (1.0 - uNight));
+    gl_FragColor = vec4(hazeDir(lit, vDist, vPos) + lamps * (1.0 - smoothstep(uFar * 0.5, uFar * 1.6, vDist)) * (1.0 + 0.38 * uCinema), uShow);
   }
 `;
 
@@ -278,11 +291,27 @@ export const flatVertex = /* glsl */ `
   }
 `;
 
-// Far water mirrors the sky near the horizon when it is seen from low down, and shows its own color from above. The sea and the rivers painted on the ground share this, so they match.
+// Far water mirrors the sky near the horizon, with animated multi-octave ripples, Fresnel sky reflection, golden sun-path sparkles, and subtle night shimmer.
 const water = /* glsl */ `
   vec3 mirrored(vec3 c, vec3 at, float far) {
-    float low = 1.0 - clamp(normalize(cameraPosition - at).y, 0.0, 1.0);
-    return mix(c, uHorizon, smoothstep(150.0, 2200.0, far) * 0.55 * low * low * low * low);
+    vec3 eye = normalize(cameraPosition - at);
+    float low = 1.0 - clamp(eye.y, 0.0, 1.0);
+    float fresnel = 0.08 + 0.92 * pow(low, 3.6);
+    float fade = 1.0 - smoothstep(1400.0, 4800.0, far);
+    float r1 = sin(at.x * 0.085 + uTime * 1.15) * cos(at.z * 0.12 - uTime * 0.85);
+    float r2 = sin(at.x * 0.21 - at.z * 0.19 + uTime * 1.7) * 0.55;
+    float r3 = cos(at.x * 0.39 + at.z * 0.31 - uTime * 2.1) * 0.28;
+    vec3 wn = normalize(vec3((r1 + r2 + r3) * 0.095 * fade * uCinema, 1.0, (r1 - r2 + r3 * 0.7) * 0.095 * fade * uCinema));
+    vec3 refDir = reflect(-eye, wn);
+    vec3 skyRef = mix(uHorizon, uShade * vec3(0.58, 0.70, 0.92), smoothstep(0.0, 0.55, max(refDir.y, 0.0)));
+    float sunSpec = pow(max(dot(reflect(-uDisc, wn), eye), 0.0), 64.0) * 0.95 + pow(max(dot(reflect(-uDisc, wn), eye), 0.0), 12.0) * 0.22;
+    vec3 outCol = mix(c, skyRef, clamp(fresnel * 0.62 * uCinema, 0.0, 0.72));
+    outCol += uGlare * sunSpec * (1.0 - uNight * 0.55) * uCinema;
+    // Subtle warm city-light shimmer on night water
+    float shimmer = smoothstep(0.52, 0.95, sin(at.x * 0.16 + uTime * 0.9) * cos(at.z * 0.24 - uTime * 0.65));
+    outCol += vec3(0.45, 0.30, 0.14) * shimmer * uNight * fresnel * 0.35 * uCinema;
+    float baseMix = smoothstep(150.0, 2200.0, far) * 0.55 * low * low * low * low * (1.0 - uCinema * 0.7);
+    return mix(outCol, uHorizon, baseMix);
   }
 `;
 
@@ -290,7 +319,7 @@ export const flatFragment = /* glsl */ `
   ${fog}
   ${water}
   ${photo}
-  uniform vec3 uColor; uniform float uWater; uniform float uLamp; uniform float uTime;
+  uniform vec3 uColor; uniform float uWater; uniform float uLamp;
   varying vec3 vPos; varying float vDist;
   void main() {
     vec3 c = uColor;
@@ -320,7 +349,7 @@ export const flatFragment = /* glsl */ `
     #ifdef EDGE
     c = mix(c, uHorizon, smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));
     #endif
-    gl_FragColor = vec4(haze(c, vDist), 1.0);
+    gl_FragColor = vec4(hazeDir(c, vDist, vPos), 1.0);
   }
 `;
 
@@ -455,7 +484,9 @@ export const terrainFragment = /* glsl */ `
     #ifndef COUNTRY
     c += (1.0 - smoothstep(0.015, 0.05, distance(plain.rgb, uRoadColor))) * uNight * vec3(0.30, 0.17, 0.07);
     #endif
-    gl_FragColor = vec4(haze(c, vDist), 1.0);
+    float cShadow = cloudCover(vPos.xz, uTime);
+    c *= mix(1.0, 1.0 - 0.13 * cShadow, uCinema * (1.0 - uStorm * 0.7) * (1.0 - uNight) * dry);
+    gl_FragColor = vec4(hazeDir(c, vDist, vPos), 1.0);
   }
 `;
 
@@ -475,7 +506,7 @@ export const beyondFragment = /* glsl */ `
     // In clear air the far edge would show, so it fades into the sky.
     c = mix(c, uHorizon, smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));
     #endif
-    gl_FragColor = vec4(haze(c, vDist), 1.0);
+    gl_FragColor = vec4(hazeDir(c, vDist, vPos), 1.0);
   }
 `;
 
@@ -488,12 +519,39 @@ export const skyFragment = /* glsl */ `
   ${day}
   uniform vec3 uSky; uniform vec3 uMid; uniform vec3 uHorizon; uniform float uStorm;
   varying vec3 vDir;
+  float sHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+  float sNoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(sHash(i), sHash(i + vec2(1.0, 0.0)), f.x), mix(sHash(i + vec2(0.0, 1.0)), sHash(i + vec2(1.0, 1.0)), f.x), f.y);
+  }
+  float fbm(vec2 p) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 4; i++) { v += a * sNoise(p); p *= 2.03; a *= 0.5; }
+    return v;
+  }
   void main() {
     float up = vDir.y;
     vec3 c = mix(uHorizon, mix(uMid, uHorizon * 0.88, uStorm), smoothstep(-0.01, 0.12, up));
     c = mix(c, mix(uSky, uHorizon * 0.68, uStorm), smoothstep(0.08, 0.4, up));
     float sun = max(dot(vDir, uDisc), 0.0);
-    c += uGlare * (pow(sun, 60.0) * 0.35 + pow(sun, 6.0) * 0.12) * (1.0 - uStorm);
+    // Soft Mie corona + crisp solar disc glow (catches selective bloom gently)
+    c += uGlare * (pow(sun, 220.0) * 1.1 + pow(sun, 42.0) * 0.42 + pow(sun, 5.5) * 0.15) * (1.0 - uStorm) * (1.0 - uNight * 0.85);
+    // Two drifting parallax procedural cloud layers above the horizon
+    if (up > 0.01 && uCinema > 0.01) {
+      vec2 uv1 = vDir.xz / (up + 0.16) * 0.72 + vec2(uTime * 0.0085, uTime * 0.0035);
+      vec2 uv2 = vDir.xz / (up + 0.24) * 1.35 + vec2(uTime * 0.014, -uTime * 0.004);
+      float cov = mix(0.46, 0.22, uStorm);
+      float d1 = smoothstep(cov, cov + 0.34, fbm(uv1));
+      float d2 = smoothstep(cov + 0.06, cov + 0.38, fbm(uv2));
+      float cloud = clamp(d1 * 0.78 + d2 * 0.42, 0.0, 1.0);
+      float edgeLit = smoothstep(0.0, 0.85, 1.0 - d1) * pow(sun, 2.0);
+      vec3 cDark = mix(uMid * 0.82, uHorizon * 0.56, uStorm);
+      vec3 cBright = mix(vec3(0.96, 0.96, 0.98), uGlare * 1.15, (0.35 + 0.65 * edgeLit) * (1.0 - uNight * 0.8));
+      cBright = mix(cBright, uHorizon * 0.75, uNight * 0.85);
+      vec3 cloudCol = mix(cDark, cBright, smoothstep(0.15, 0.9, 1.0 - d2 * 0.55) * (0.65 + 0.35 * sun));
+      c = mix(c, cloudCol, cloud * smoothstep(0.02, 0.26, up) * (0.58 + 0.28 * uStorm) * (1.0 - uNight * 0.55) * uCinema);
+    }
     // The moon, and stars that thin out toward the city's glow.
     float dusk = smoothstep(0.6, 1.0, uNight) * (1.0 - uStorm);
     if (dusk > 0.0) {
@@ -617,7 +675,7 @@ export const treeFragment = /* glsl */ `
     float sun = max(dot(n, uSun) * 0.75 + 0.25, 0.0) * (1.0 - uStorm * 0.75) * reached(vPos, n);
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72;
     c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
-    gl_FragColor = vec4(haze(c, vDist), 1.0);
+    gl_FragColor = vec4(hazeDir(c, vDist, vPos), 1.0);
   }
 `;
 
@@ -696,7 +754,7 @@ export const streetFragment = /* glsl */ `
     #endif
     // Lamplight pools on the street after dark.
     c = c * uGround + c * uNight * vec3(0.62, 0.42, 0.22) * (0.6 + 0.4 * cos(along * 0.2417));
-    gl_FragColor = vec4(haze(c, vDist), 1.0 - smoothstep(210.0, 270.0, vDist));
+    gl_FragColor = vec4(hazeDir(c, vDist, vPos), 1.0 - smoothstep(210.0, 270.0, vDist));
   }
 `;
 

@@ -285,6 +285,90 @@
       "license": "CC0-1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Poseidonstatyn_i_G%C3%B6teborg_05.JPG",
       "used": "Poseidon Statue & Fountain photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Skansen Lejonet",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Skansen_Lejonet_i_G%C3%B6teborg_03.jpg",
+      "used": "Skansen Lejonet photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Tyska kyrkan (Christinae kyrka)",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tyska_kyrkan_G%C3%B6teborg_september_2010.jpg",
+      "used": "Tyska kyrkan photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs Centralstation",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_Centralstation.jpg",
+      "used": "Göteborgs Centralstation photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Clarion Hotel Post",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Clarion_Hotel_Post%2C_as_seen_from_the_railway_station.JPG",
+      "used": "Clarion Hotel Post photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs Rådhus",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%A5dhuset_G%C3%B6teborg.jpg",
+      "used": "Göteborgs Rådhus photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Vasakyrkan",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vaasa_Kyrkan_Taarn(Matthias_Schalk).JPG",
+      "used": "Vasakyrkan photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Carl Johans kyrka",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Carl_Johans_kyrka_September_2016.jpg",
+      "used": "Carl Johans kyrka photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Hisingsbron",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:3415_Hisingsbron%2C_Gothenburg%2C_May_2021.jpg",
+      "used": "Hisingsbron lift pylons photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Feskekörka",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Feskek%C3%B6rka.JPG",
+      "used": "Feskekörka photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Stora Saluhallen",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stora_Saluhallen_Gbg_1.jpg",
+      "used": "Stora Saluhallen photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Gothenburg Cathedral",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_domkyrka_%28december_2025%2C_bild_1%29.jpg",
+      "used": "Gothenburg Cathedral photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Oscar Fredriks kyrka",
+      "license": "CC0-1.0",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Oscar_Fredriks_kyrka_1.jpg",
+      "used": "Oscar Fredriks kyrka photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Börsen",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg.jpg",
+      "used": "Börsen photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Kronhuset",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kronhuset_Gbg.jpg",
+      "used": "Kronhuset photo-matched reference"
     }
   ],
   "view": {
@@ -298,11 +382,11 @@
   },
   "walk": {
     "at": [
-      57.7068,
-      11.9538
+      57.69825,
+      11.97845
     ],
-    "facing": 284,
-    "rise": -0.08
+    "facing": 138,
+    "rise": 0.02
   },
   "landmarks": [
     {
