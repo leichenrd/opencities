@@ -369,6 +369,60 @@
       "license": "CC0-1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Kronhuset_Gbg.jpg",
       "used": "Kronhuset photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Ostkupan",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostkupan_Kalleb%C3%A4ck.jpg",
+      "used": "Ostkupan photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Sjömanstornet",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:09662_Gothenburg_Sjoemanstornet_front.jpg",
+      "used": "Sjömanstornet photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Göteborgs synagoga",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoga_synagogue_Goteborg_G%C3%B6teborg.JPG",
+      "used": "Göteborgs synagoga photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Sjöfartsmuseet",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sj%C3%B6fartsmuseet_exterior_June_2022.jpg",
+      "used": "Sjöfartsmuseet photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Palmhuset",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palmhuset_September_2015_01.jpg",
+      "used": "Palmhuset photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Hagakyrkan",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hagakyrkan_i_G%C3%B6teborg_(december_2025,_bild_1).jpg",
+      "used": "Hagakyrkan photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Barken Viking",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barken_Viking,_G%C3%B6teborg_-_20260704_-_01.jpg",
+      "used": "Barken Viking photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Museum of World Culture",
+      "license": "Attribution",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_World_Culture_in_G%C3%B6teborg.jpg",
+      "used": "Museum of World Culture photo-matched reference"
+    },
+    {
+      "name": "Wikimedia Commons: Museum of World Culture entrance",
+      "license": "Attribution",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_World_Culture_G%C3%B6teborg_entrance.jpeg",
+      "used": "Museum of World Culture entrance reference"
     }
   ],
   "view": {
